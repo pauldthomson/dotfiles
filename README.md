@@ -91,6 +91,7 @@ brew bundle --file="$PWD/Brewfile.optional"
 ## Pi
 - Stores shared Pi resources in `pi-agent/` (instead of project `.pi/`) to avoid duplicate extension loading when symlinked into `~/.pi/agent/`.
 - Pi discovers the [local skills](skills/) through `~/.agents/skills/`. No second link under `~/.pi/agent/skills/` is needed.
+- [`excalidraw`](skills/excalidraw/SKILL.md) draws and checks editable diagrams locally using `npx` and an installed browser. [`pr-description`](skills/pr-description/SKILL.md) defaults to text and adds a diagram only when it clarifies a changed architecture or data flow. For [PR artifacts](skills/pr-description/references/diagrams.md), install the GitHub CLI extension with `gh extension install github/gh-pr-artifact`.
 - `hunk-review` reuses an existing Hunk session for the repository, or opens `hunk diff` in a new Rex tab or, inside tmux, a new window.
 - [`targeted-review`](skills/targeted-review/SKILL.md) handles requests to review code changes or PRs, including reviews before opening a PR. It runs independent reviewers through Rex for the relevant risks and validates their findings.
 - Adds a `web_fetch` extension for fetching URLs with truncation and temp file fallback.
