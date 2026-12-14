@@ -29,10 +29,10 @@ Clone repositories in a consistent directory structure and ensure Jujutsu is ini
 # Examples
 - Input: "Clone nc-helix/helix-plugins"
   - Destination: `~/repos/github.com/nc-helix/helix-plugins`
-  - Command: `gh repo clone nc-helix/helix-plugins "~/repos/github.com/nc-helix/helix-plugins"`
+  - Command: `gh repo clone nc-helix/helix-plugins "$HOME/repos/github.com/nc-helix/helix-plugins"`
 - Input: "Clone https://gitlab.com/acme/tools"
   - Destination: `~/repos/gitlab.com/acme/tools`
-  - Command: `git clone https://gitlab.com/acme/tools "~/repos/gitlab.com/acme/tools"`
+  - Command: `git clone https://gitlab.com/acme/tools "$HOME/repos/gitlab.com/acme/tools"`
 
 # Edge cases
 - If the destination already exists, warn and ask whether to reuse it.

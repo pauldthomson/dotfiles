@@ -7,7 +7,5 @@
   "feedbackSurveyState": {
     "lastShownTime": 1754285277621
   },
-  "enabledPlugins": {
-    "atlassian@helix-plugins": true
-  }
+  "enabledPlugins": {}
 }

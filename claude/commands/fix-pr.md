@@ -1,31 +1,12 @@
-## GitHub CLI: Fetching PR Comments/Reviews
+## Read feedback on a pull request
 
-When you need to see PR review comments, use these specific commands:
+From the PR's repository, set `pr` to its number. Read the inline review comments, submitted reviews and general conversation:
 
-### Primary Commands (try these first):
 ```bash
-# Get review comments (inline code comments) - MOST USEFUL
-gh pr view {pr_number} --json reviewThreads
-
-# Get general PR reviews and their status
-gh pr view {pr_number} --json reviews
-
-# Get both comments and reviews in one call
-gh pr view {pr_number} --json reviews,reviewThreads
+gh api --paginate "repos/{owner}/{repo}/pulls/$pr/comments"
+gh pr view "$pr" --json reviews,comments
 ```
 
-### Alternative Commands (if above don't work):
-```bash
-# Direct API calls
-gh api repos/{owner}/{repo}/pulls/{pr_number}/reviews
-gh api repos/{owner}/{repo}/pulls/{pr_number}/comments
+The first command returns inline comments and replies, including file paths and line numbers. Use the GitHub GraphQL API's `reviewThreads` connection if you need thread resolution status. It isn't a field supported by `gh pr view --json`.
 
-# Simple text view (less structured but readable)
-gh pr view {pr_number}
-```
-
-### Key Points:
-- Use `--json reviewThreads` for inline code review comments
-- Use `--json reviews` for overall review status/summary
-- Review threads contain the actual actionable feedback
-- Don't use `gh pr review` - that's for creating reviews, not reading them
+These commands only read feedback. Don't submit a review or post replies unless asked.

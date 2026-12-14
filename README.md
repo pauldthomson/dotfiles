@@ -53,7 +53,7 @@ brew bundle --file="$PWD/Brewfile.optional"
 - Startup is tuned to avoid expensive per-shell work: the Oh My Zsh `nvm` plugin is lazy-loaded for Node tools while Pi uses Homebrew's Node installation, kubectl completions are cached at `${XDG_CACHE_HOME:-$HOME/.cache}/zsh/kubectl-completion.zsh` and refreshed when the binary is newer than the cache, omz completion dumps are cached at `${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh/.zcompdump-${ZSH_VERSION}`, auto-update checks are disabled, and prompt config is sourced once.
 - `kctx` (defined in `zsh/kctx.zsh`) opens an `fzf` picker for kube contexts (marks current context with `*`) and runs `kubectl config use-context` on selection. It is loaded via Oh My Zsh custom config (`~/.oh-my-zsh/custom/kctx.zsh` symlink). You can also run `kctx <context-name>` directly. `kc` is an alias for `kctx`.
 
-## Herdr
+## Herdr (optional)
 - Herdr's generated Pi integration (`pi-agent/extensions/herdr-agent-state.ts`) is ignored; Herdr manages and overwrites it when installing or updating the integration.
 - Tracks its shared configuration in `.herdr/config.toml`. Symlink it to `~/.config/herdr/config.toml` and apply changes to a running server with `herdr server reload-config`.
 - The workspace (`prefix + j`) and tab (`prefix + k`) fuzzy pickers show the agents panel's default status dots in Catppuccin colours: yellow `●` working, red `●` blocked, teal `●` done, green `○` idle, and grey `·` unknown. Status is a snapshot when the picker opens; workspace status is Herdr's aggregate across its agents. The shared formatter is `.herdr/switcher-rows.jq` (keep it beside the config's real target). Run `bash .herdr/test-switcher.sh` for formatter regressions.
@@ -90,13 +90,11 @@ brew bundle --file="$PWD/Brewfile.optional"
 
 ## Pi
 - Stores shared Pi resources in `pi-agent/` (instead of project `.pi/`) to avoid duplicate extension loading when symlinked into `~/.pi/agent/`.
-- Local agent skills are kept in `skills/` (for example `git-clone`, `hunk-review`, `chrome-devtools-mcp`, and `pr-description`).
-- `hunk-review` reuses an existing Hunk session for the repository, or opens `hunk diff` in a new Rex tab when running inside Rex, with a tmux window fallback otherwise.
+- Pi discovers the [local skills](skills/) through `~/.agents/skills/`. No second link under `~/.pi/agent/skills/` is needed.
+- `hunk-review` reuses an existing Hunk session for the repository, or opens `hunk diff` in a new Rex tab or, inside tmux, a new window.
 - [`targeted-review`](skills/targeted-review/SKILL.md) handles requests to review code changes or PRs, including reviews before opening a PR. It runs independent reviewers through Rex for the relevant risks and validates their findings.
 - Adds a `web_fetch` extension for fetching URLs with truncation and temp file fallback.
 - Adds a Codex account extension whose `/usage daily` view renders a responsive, color-graded 52-week token activity calendar; `/usage` also retains account totals, limit inspection, and usage-limit reset actions.
-- Adds a `review` extension (based on mitsuhiko/agent-stuff) for interactive code review flows (`/review`, `/review bookmark <name>`, `/end-review`) using `jj` workflows.
-- Includes a `chrome-devtools-mcp` skill that wraps `npx chrome-devtools-mcp@latest --autoConnect --channel=beta` for browser automation, inspection, and performance analysis from Pi.
 - Adds a `jj-footer` extension that replaces git `(detached)` branch display with jj-aware status (`jj:<bookmark>` or `jj:@<change-id>`) while keeping the default footer layout/metrics (session name, token/cache totals, cost, context usage, model, extension statuses).
 - Uses a custom `catppuccin` theme (Mocha palette) defined in `pi-agent/themes/catppuccin.json`, with neutral tool-call card backgrounds and softer diff colors to better match the palette.
 
@@ -106,8 +104,6 @@ Run this after cloning (or anytime you need to re-point your global Pi config):
 ```bash
 ./pi-agent/setup-symlinks.sh
 ```
-
-For Herdr integration, run `herdr integration install pi` after setting up the symlinks. Herdr owns and overwrites `pi-agent/extensions/herdr-agent-state.ts`, so that installed file is ignored by version control; keep custom extensions in separate files.
 
 Agent handoff snippet:
 
